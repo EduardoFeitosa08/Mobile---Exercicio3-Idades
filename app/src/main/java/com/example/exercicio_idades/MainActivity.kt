@@ -31,6 +31,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -74,9 +75,19 @@ fun MainScreen(modifier: Modifier = Modifier) {
         Text(
             text = "Aperte os botões para informar a sua idade"
         )
+        Spacer(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(15.dp)
+        )
         Text(
             text = "$idade",
             fontSize = 40.sp
+        )
+        Spacer(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(15.dp)
         )
         Row(
             modifier = Modifier
@@ -102,7 +113,8 @@ fun MainScreen(modifier: Modifier = Modifier) {
 
                     Text(
                         text = "-",
-                        fontSize = 25.sp
+                        fontSize = 25.sp,
+                        textAlign = TextAlign.Center
                     )
 
             }
@@ -130,13 +142,19 @@ fun MainScreen(modifier: Modifier = Modifier) {
                 Text(
                     text = "+",
                     fontSize = 25.sp,
-
+                    textAlign = TextAlign.Center
                     )
             }
         }
+        Spacer(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(15.dp)
+        )
         Text(
             text = if (isMaiorDeIdade != "") isMaiorDeIdade else "Analisando a idade",
-            color = Color.Blue
+            color = Color.Blue,
+            fontSize = 25.sp
         )
     }
 }
